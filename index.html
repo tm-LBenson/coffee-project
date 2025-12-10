@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Campus Coffee Co - Daily Sales Dashboard Assignment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 1.5rem;
+        max-width: 900px;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+        margin-bottom: 0.3rem;
+      }
+
+      h2 {
+        margin-top: 1.6rem;
+        margin-bottom: 0.4rem;
+        font-size: 1.3rem;
+      }
+
+      h3 {
+        margin-top: 1rem;
+        margin-bottom: 0.3rem;
+        font-size: 1.1rem;
+      }
+
+      p {
+        line-height: 1.5;
+        margin: 0.3rem 0 0.6rem;
+      }
+
+      ol,
+      ul {
+        margin: 0.4rem 0 0.8rem 1.4rem;
+      }
+
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size: 0.9rem;
+      }
+
+      pre {
+        background: rgba(0, 0, 0, 0.05);
+        padding: 0.8rem;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        pre {
+          background: rgba(255, 255, 255, 0.05);
+        }
+      }
+
+      .callout {
+        border-left: 4px solid #4f46e5;
+        padding-left: 0.8rem;
+        margin: 0.6rem 0 1rem;
+      }
+
+      .step-title {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Campus Coffee Co - Daily Sales Dashboard</h1>
+    <p>
+      Build a small dashboard for a fictional coffee chain that shows how many drinks each location sells per hour.
+      You will generate an HTML table with JavaScript and practice working with arrays, loops, and the DOM.
+    </p>
+
+    <div class="callout">
+      <p>
+        This assignment is pure frontend: HTML, CSS, and client side JavaScript.
+        No Node, no frameworks.
+      </p>
+    </div>
+
+    <h2>What you will build</h2>
+    <p>
+      A single web page that:
+    </p>
+    <ul>
+      <li>Shows a table of hourly drink sales for several Campus Coffee Co locations</li>
+      <li>Includes a total per location</li>
+      <li>Includes a total per hour across all locations</li>
+      <li>Includes a grand total of all drinks sold</li>
+      <li>Generates all table rows and cells with JavaScript, using loops</li>
+    </ul>
+
+    <h2>How to start</h2>
+    <ol>
+      <li>
+        <span class="step-title">Create a new project folder.</span>
+        For example: <code>campus-coffee-sales</code>.
+      </li>
+      <li>
+        <span class="step-title">Create a file named <code>index.html</code>.</span>
+        Use this minimal HTML:
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;title&gt;Campus Coffee Co - Daily Sales&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Campus Coffee Co - Daily Drink Sales&lt;/h1&gt;
+    &lt;table id="sales-table"&gt;&lt;/table&gt;
+
+    &lt;script src="app.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+      </li>
+      <li>
+        <span class="step-title">Create a file named <code>app.js</code>.</span>
+        Paste in the starter data below.
+      </li>
+    </ol>
+
+    <h2>Starter data for <code>app.js</code></h2>
+    <p>
+      Copy this entire block into <code>app.js</code>.
+    </p>
+
+    <pre><code>const hours = [
+  "7am",
+  "8am",
+  "9am",
+  "10am",
+  "11am",
+  "12pm",
+  "1pm",
+  "2pm",
+  "3pm",
+  "4pm",
+  "5pm"
+];
+
+const locations = [
+  {
+    name: "Student Union",
+    hourlySales: [18, 24, 36, 40, 52, 60, 55, 48, 42, 30, 20]
+  },
+  {
+    name: "Library Cart",
+    hourlySales: [10, 16, 22, 26, 30, 34, 32, 30, 25, 18, 12]
+  },
+  {
+    name: "Stadium Stand",
+    hourlySales: [8, 12, 15, 18, 22, 40, 50, 48, 30, 20, 10]
+  },
+  {
+    name: "Science Hall",
+    hourlySales: [12, 18, 20, 24, 28, 32, 34, 30, 26, 20, 14]
+  }
+];
+
+const table = document.getElementById("sales-table");
+</code></pre>
+
+    <p>
+      You will write JavaScript below this to build the table.
+    </p>
+
+    <h2>Requirements</h2>
+
+    <h3>1. Build the header row</h3>
+    <p>Use JavaScript to create the table header.</p>
+    <ul>
+      <li>First header cell should say <code>Location</code></li>
+      <li>Then one header cell for each item in <code>hours</code>, in order</li>
+      <li>Final header cell should say <code>Daily Total</code></li>
+      <li>Use the <code>hours</code> array. Do not hardcode the hour labels in HTML.</li>
+    </ul>
+
+    <h3>2. Build one row per location</h3>
+    <p>For each object in <code>locations</code>:</p>
+    <ul>
+      <li>Create a <code>&lt;tr&gt;</code></li>
+      <li>First <code>&lt;td&gt;</code> contains the location name</li>
+      <li>Then one <code>&lt;td&gt;</code> per hour using values from <code>hourlySales</code></li>
+      <li>Compute the daily total by looping over <code>hourlySales</code> and add it as the last cell in the row</li>
+      <li>Use loops, not manual indexing, so the code still works if the arrays change</li>
+    </ul>
+
+    <h3>3. Build the footer row with totals</h3>
+    <p>Add a final row at the bottom of the table that shows totals.</p>
+    <ul>
+      <li>First cell should say <code>Hourly Totals</code></li>
+      <li>For each hour index, sum that hour across all locations and display the result</li>
+      <li>Final cell should show the grand total of all drinks sold</li>
+      <li>This will require nested loops</li>
+    </ul>
+
+    <h3>4. Generate all rows with JavaScript</h3>
+    <ul>
+      <li>Do not write any table rows or cells in <code>index.html</code></li>
+      <li>Create all <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, and <code>&lt;td&gt;</code> elements in JavaScript using the DOM</li>
+      <li>You can use <code>document.createElement</code> and <code>appendChild</code>, or you can build strings and assign to <code>innerHTML</code></li>
+    </ul>
+
+    <h3>5. Keep it flexible</h3>
+    <ul>
+      <li>If you add another location to <code>locations</code>, the table should update correctly when the page reloads</li>
+      <li>If you add or remove hours from the <code>hours</code> array, the table should still work without changing the HTML</li>
+    </ul>
+
+    <h2>Suggested structure in <code>app.js</code></h2>
+    <p>You can organize your code into small functions to keep it readable, for example:</p>
+    <ul>
+      <li><code>renderHeaderRow()</code></li>
+      <li><code>renderLocationRows()</code></li>
+      <li><code>renderFooterRow()</code></li>
+    </ul>
+    <p>Call these functions once at the bottom of your file after you define them.</p>
+
+    <h2>Stretch goals (optional)</h2>
+    <p>Try these only after the core requirements are working.</p>
+    <ol>
+      <li>
+        Replace the <code>hourlySales</code> arrays with data based on
+        <code>minCustomersPerHour</code>, <code>maxCustomersPerHour</code>, and
+        <code>avgDrinksPerCustomer</code>, then generate hourly sales using
+        <code>Math.random()</code>.
+      </li>
+      <li>
+        Add basic CSS to make the header row and totals row stand out and right align the numbers.
+      </li>
+      <li>
+        Add a simple form so a user can add a new location and see the table update when they submit.
+      </li>
+    </ol>
+
+    <h2>Publishing these instructions on GitHub Pages</h2>
+    <p>
+      To use this as a shared assignment page:
+    </p>
+    <ol>
+      <li>Create a new GitHub repo and add this <code>index.html</code> file.</li>
+      <li>Commit and push to the <code>main</code> branch.</li>
+      <li>In the repo settings, enable GitHub Pages and select the <code>main</code> branch as the source.</li>
+      <li>Share the GitHub Pages URL with your students.</li>
+    </ol>
+  </body>
+</html>
