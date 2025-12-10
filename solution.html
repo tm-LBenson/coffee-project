@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Campus Coffee Co - Daily Sales Solution</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 1.5rem;
+        max-width: 900px;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+        margin-bottom: 0.25rem;
+      }
+
+      p {
+        margin: 0 0 1rem;
+      }
+
+      table {
+        border-collapse: collapse;
+        min-width: 650px;
+        margin-top: 0.5rem;
+      }
+
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 0.45rem 0.6rem;
+        text-align: right;
+        font-size: 0.95rem;
+      }
+
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+
+      thead th {
+        background-color: #f3f4f6;
+        font-weight: 600;
+      }
+
+      tbody tr:nth-child(odd) {
+        background-color: #fafafa;
+      }
+
+      tfoot td {
+        background-color: #eef2ff;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Campus Coffee Co - Daily Drink Sales</h1>
+    <p>This is an example of a completed dashboard using the starter data.</p>
+
+    <table id="sales-table"></table>
+
+    <script>
+      const hours = [
+        "7am",
+        "8am",
+        "9am",
+        "10am",
+        "11am",
+        "12pm",
+        "1pm",
+        "2pm",
+        "3pm",
+        "4pm",
+        "5pm"
+      ];
+
+      const locations = [
+        {
+          name: "Student Union",
+          hourlySales: [18, 24, 36, 40, 52, 60, 55, 48, 42, 30, 20]
+        },
+        {
+          name: "Library Cart",
+          hourlySales: [10, 16, 22, 26, 30, 34, 32, 30, 25, 18, 12]
+        },
+        {
+          name: "Stadium Stand",
+          hourlySales: [8, 12, 15, 18, 22, 40, 50, 48, 30, 20, 10]
+        },
+        {
+          name: "Science Hall",
+          hourlySales: [12, 18, 20, 24, 28, 32, 34, 30, 26, 20, 14]
+        }
+      ];
+
+      const table = document.getElementById("sales-table");
+
+      function renderHeaderRow() {
+        const thead = document.createElement("thead");
+        const row = document.createElement("tr");
+
+        const locationHeader = document.createElement("th");
+        locationHeader.textContent = "Location";
+        row.appendChild(locationHeader);
+
+        hours.forEach(hour => {
+          const headerCell = document.createElement("th");
+          headerCell.textContent = hour;
+          row.appendChild(headerCell);
+        });
+
+        const totalHeader = document.createElement("th");
+        totalHeader.textContent = "Daily Total";
+        row.appendChild(totalHeader);
+
+        thead.appendChild(row);
+        table.appendChild(thead);
+      }
+
+      function renderLocationRows() {
+        const tbody = document.createElement("tbody");
+
+        locations.forEach(location => {
+          const row = document.createElement("tr");
+
+          const nameCell = document.createElement("td");
+          nameCell.textContent = location.name;
+          row.appendChild(nameCell);
+
+          let dailyTotal = 0;
+
+          location.hourlySales.forEach(sales => {
+            const cell = document.createElement("td");
+            cell.textContent = sales;
+            row.appendChild(cell);
+            dailyTotal += sales;
+          });
+
+          const totalCell = document.createElement("td");
+          totalCell.textContent = dailyTotal;
+          row.appendChild(totalCell);
+
+          tbody.appendChild(row);
+        });
+
+        table.appendChild(tbody);
+      }
+
+      function renderFooterRow() {
+        const tfoot = document.createElement("tfoot");
+        const row = document.createElement("tr");
+
+        const labelCell = document.createElement("td");
+        labelCell.textContent = "Hourly Totals";
+        row.appendChild(labelCell);
+
+        let grandTotal = 0;
+
+        hours.forEach((hour, hourIndex) => {
+          let hourTotal = 0;
+
+          locations.forEach(location => {
+            hourTotal += location.hourlySales[hourIndex];
+          });
+
+          const cell = document.createElement("td");
+          cell.textContent = hourTotal;
+          row.appendChild(cell);
+
+          grandTotal += hourTotal;
+        });
+
+        const grandTotalCell = document.createElement("td");
+        grandTotalCell.textContent = grandTotal;
+        row.appendChild(grandTotalCell);
+
+        tfoot.appendChild(row);
+        table.appendChild(tfoot);
+      }
+
+      renderHeaderRow();
+      renderLocationRows();
+      renderFooterRow();
+    </script>
+  </body>
+</html>
